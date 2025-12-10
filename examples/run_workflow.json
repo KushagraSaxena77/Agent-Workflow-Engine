@@ -1,0 +1,8 @@
+{
+  "graphId": "REPLACE_WITH_YOUR_GRAPH_ID",
+  "initialState": {
+    "text": "Artificial intelligence has transformed modern technology in unprecedented ways. Machine learning algorithms now power everything from recommendation systems to autonomous vehicles. Deep learning, a subset of machine learning, has enabled computers to recognize patterns and make decisions with remarkable accuracy. Neural networks, inspired by the human brain, process vast amounts of data to identify complex relationships. Natural language processing allows machines to understand and generate human language. Computer vision enables systems to interpret and analyze visual information from the world. These technologies are revolutionizing industries including healthcare, finance, transportation, and entertainment. AI assistants help people with daily tasks, while predictive analytics inform business strategies. The ethical implications of AI development are increasingly important as these systems become more prevalent in society. Researchers work to ensure AI systems are fair, transparent, and beneficial to humanity. As computational power continues to grow and datasets expand, AI capabilities will advance further. The integration of AI into everyday life will likely accelerate in coming years. Understanding both the potential and limitations of artificial intelligence is crucial for navigating our technological future.",
+    "chunkSize": 400,
+    "targetLength": 250
+  }
+}

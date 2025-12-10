@@ -1,0 +1,49 @@
+{
+  "graph": {
+    "name": "conditional_example",
+    "description": "Demonstrates conditional branching based on state values",
+    "nodes": [
+      {
+        "name": "start",
+        "node_type": "standard",
+        "function_name": "extract_functions"
+      },
+      {
+        "name": "check_condition",
+        "node_type": "conditional",
+        "function_name": "calculate_quality_score",
+        "condition": "quality_score >= 80"
+      },
+      {
+        "name": "high_quality_path",
+        "node_type": "standard",
+        "function_name": "calculate_quality_score"
+      },
+      {
+        "name": "low_quality_path",
+        "node_type": "standard",
+        "function_name": "suggest_improvements"
+      }
+    ],
+    "edges": [
+      {
+        "from_node": "start",
+        "to_node": "check_condition"
+      },
+      {
+        "from_node": "check_condition",
+        "to_node": "high_quality_path",
+        "condition": "quality_score >= 80",
+        "label": "true"
+      },
+      {
+        "from_node": "check_condition",
+        "to_node": "low_quality_path",
+        "condition": "quality_score < 80",
+        "label": "false"
+      }
+    ],
+    "start_node": "start",
+    "end_nodes": ["high_quality_path", "low_quality_path"]
+  }
+}

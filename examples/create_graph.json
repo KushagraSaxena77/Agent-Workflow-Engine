@@ -1,0 +1,55 @@
+{
+  "graph": {
+    "name": "text_summarization",
+    "description": "Splits text, summarizes chunks, merges and refines until target length",
+    "nodes": [
+      {
+        "name": "split",
+        "nodeType": "standard",
+        "functionName": "splitText"
+      },
+      {
+        "name": "summarize",
+        "nodeType": "standard",
+        "functionName": "generateSummaries"
+      },
+      {
+        "name": "merge",
+        "nodeType": "standard",
+        "functionName": "mergeSummaries"
+      },
+      {
+        "name": "refine",
+        "nodeType": "loop",
+        "functionName": "refineSummary",
+        "loopCondition": "needsRefinement == True and iteration < 3",
+        "maxIterations": 3
+      },
+      {
+        "name": "finalize",
+        "nodeType": "standard",
+        "functionName": "checkLength"
+      }
+    ],
+    "edges": [
+      {
+        "fromNode": "split",
+        "toNode": "summarize"
+      },
+      {
+        "fromNode": "summarize",
+        "toNode": "merge"
+      },
+      {
+        "fromNode": "merge",
+        "toNode": "refine"
+      },
+      {
+        "fromNode": "refine",
+        "toNode": "finalize"
+      }
+    ],
+    "startNode": "split",
+    "endNodes": ["finalize"]
+  }
+}
